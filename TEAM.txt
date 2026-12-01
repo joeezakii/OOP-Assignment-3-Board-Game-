@@ -1,7 +1,7 @@
 // File with team details and who did which part of the code
-SECTION:       S05
+SECTION:       S10
 
-ZIP_FILE:      CS213_A2_Part2_S05_ID1_ID2_ID3_ID4.zip
+ZIP_FILE:      A3_S05_Part2_20250863_20250245.zip
 
 ID1:           20250245
 NAME1:         Zead Ashraf Abdolmotaleb
