@@ -1,6 +1,8 @@
 #include "./lib/BoardGame_Framework.h"
 #include "./lib/XO_Game.h"
+#include "./games/Obstacles_Tic_Tac_Toe.h"
 #include <iostream>
+#include <memory>
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -11,12 +13,22 @@ void play_xo() {
     game.run();
 }
 
+void play_obs() {
+	auto ui = std::make_shared<Obs_console_UI>();
+	auto board = std::make_shared<Obs_board>();
+	auto players = ui->setup_players();
+
+	bgf::GameEngine<char> game(board, players, ui);
+	game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
+            << "2. Obstacles X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -32,6 +44,9 @@ int main() {
         switch (choice) {
         case 1:
             play_xo();
+            break;
+        case 2:
+	    play_obs();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
