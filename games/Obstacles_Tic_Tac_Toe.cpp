@@ -25,12 +25,12 @@ bool Obs_board::update_board(const bgf::Move<char>& move) {
 	// Random Obstacle
 	std::random_device rd;
 	std::mt19937 gen(rd());
-	std::uniform_int_distribution<> dist(1, 5);
+	std::uniform_int_distribution<> dist(0, 5);
 
 	int random_x = dist(gen);
 	int random_y = dist(gen);
 	
-	while (board[random_x][random_y] != BLANK) {
+	while (board[random_x][random_y] != BLANK && n_moves < 36) {
 		random_x = dist(gen);
 		random_y = dist(gen);
 	}
@@ -103,6 +103,19 @@ bool Obs_board::is_draw(const bgf::Player<char>& player) const {
 	return n_moves == 18 && !is_win(player);
 }
 
+std::vector<bgf::Move<char>> Obs_board::get_valid_moves(char symbol) const {
+    std::vector<bgf::Move<char>> moves;
+    moves.reserve(36 - n_moves);
+
+    for (int i = 0; i < rows; ++i) {
+        for (int j = 0; j < columns; ++j) {
+            if (board[i][j] == BLANK) {
+                moves.emplace_back(i, j, symbol);
+            }
+        }
+    }
+    return moves;
+}
 // ==================== Obs_consoleUI ====================
 
 Obs_console_UI::Obs_console_UI() : bgf::ConsoleUI<char>(6) {}
