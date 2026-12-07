@@ -1,8 +1,7 @@
-#include "./lib/BoardGame_Framework.h"
-#include "./lib/XO_Game.h"
-#include "./games/Obstacles_Tic_Tac_Toe.h"
-#include <iostream>
-#include <memory>
+#include "lib/BoardGame_Framework.h"
+#include "lib/XO_Game.h"
+#include "games/Obstacles_Tic_Tac_Toe.h"
+#include "games/numerical_TTT.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -22,13 +21,23 @@ void play_obs() {
 	game.run();
 }
 
+void play_numerical() {
+   auto ui = std::make_shared<XOConsoleUINumerical>();
+   auto board = std::make_shared<XONumericalBoard>();
+   auto players = ui->setup_players();
+  
+   bgf::GameEngine<int> game(board, players, ui);
+   game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
             << "   FCAI Board Games Menu\n"
             << "==============================\n"
             << "1. Classic X-O (3x3)\n"
-            << "2. Obstacles X-O (6x6)\n"
+            << "2. Numerical X-O (3x3)\n"
+            << "3. Obstacles X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -46,7 +55,10 @@ int main() {
             play_xo();
             break;
         case 2:
-	    play_obs();
+	          play_numerical();
+            break;
+        case 3:
+            play_obs();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
