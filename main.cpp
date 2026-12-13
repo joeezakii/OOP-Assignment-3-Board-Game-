@@ -2,6 +2,7 @@
 #include "lib/XO_Game.h"
 #include "games/Obstacles_Tic_Tac_Toe.h"
 #include "games/numerical_TTT.h"
+#include "games/Four_in_a_row.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -30,6 +31,15 @@ void play_numerical() {
    game.run();
 }
 
+void play_four_in_a_row() {
+   auto ui = std::make_shared<FourInARowConsoleUI >();
+   auto board = std::make_shared<FourInARowBoard>();
+   auto players = ui->setup_players();
+  
+bgf::GameEngine<char> game(board, players, ui);
+   game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -38,6 +48,7 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical X-O (3x3)\n"
             << "3. Obstacles X-O (6x6)\n"
+            << "4. Four_in_a_Row X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -59,6 +70,9 @@ int main() {
             break;
         case 3:
             play_obs();
+            break;
+        case 4:
+            play_four_in_a_row();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
