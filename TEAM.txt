@@ -1,17 +1,17 @@
 // File with team details and who did which part of the code
 SECTION:       S10
 
-ZIP_FILE:      A3_S05_Part2_20250863_20250245.zip
+ZIP_FILE:      A3_S10_Part1_20250863_20250245.zip
 
 ID1:           20250245
 NAME1:         Zead Ashraf Abdolmotaleb
-FILES1:        
+FILES1:        Obstacles_Tic_Tac_Toe.cpp, Obstacles_Tic_Tac_Toe.h
 
 ID2:           20250863
 NAME2:         Youssef Khaled Hussein 
-FILES2:        
+FILES2:        infinityTTT.cpp,numerical_TTT.cpp,numerical_TTT.h,infinityTTT.h
 
 
 GITHUB:        https://github.com/joeezakii/OOP-Assignment-3-Board-Game-.git
-VIDEO_DESIGN:  https://youtube.com/...
-VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI)
+VIDEO_DESIGN:  https://youtube.com/... (not yet)
+VIDEO_GUI:     https://youtube.com/...   (leave blank if no GUI) (not yet)
