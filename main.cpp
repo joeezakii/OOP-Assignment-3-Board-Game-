@@ -3,6 +3,10 @@
 #include "./games/numerical_TTT.h"
 #include "./games/Obstacles_Tic_Tac_Toe.h"
 #include "./games/sus.h"
+#include "./games/four_in_a_row.h"
+#include "./games/misere_TTT.h"
+#include "./games/5x5_Tic_Tac_Toe.h"
+#include "./games/4x4_Tic_Tac_Toe.h"
 #include <iostream>
 
 
@@ -44,51 +48,51 @@ int main() {
             break;
         }
          case 2 : {
-           // placeholder 1
-           // placeholder 2
-            // auto players = ui->setup_players();
-            // bgf::GameEngine<char> game(board, players, ui);
-            // game.run();
+            auto ui = std::make_shared<FourInARowConsoleUI>();
+            auto board = std::make_shared<FourInARowBoard>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> game(board, players, ui);
+            game.run();
             break;
         }
         case 3 : {
-           // placeholder 1
-           // placeholder 2
-            // auto players = ui->setup_players();
-            // bgf::GameEngine<char> game(board, players, ui);
-            // game.run();
+            auto ui = std::make_shared<XOConsoleUI5x5>();
+            auto board = std::make_shared<XOBoard5x5>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> game(board, players, ui);
+            game.run();
             break;
         }
         case 4 : {
-           // placeholder 1
-           // placeholder 2
+            // placeholder 1
+            // placeholder 2
             // auto players = ui->setup_players();
             // bgf::GameEngine<char> game(board, players, ui);
             // game.run();
             break;
         }
         case 5 : {
-           // placeholder 1
-           // placeholder 2
-            // auto players = ui->setup_players();
-            // bgf::GameEngine<char> game(board, players, ui);
-            // game.run();
+            auto ui = std::make_shared<MisereConsoleUI>();
+            auto board = std::make_shared<MisereBoard>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> game(board, players, ui);
+            game.run();
             break;
         }
         case 6 : {
-           // placeholder 1
-           // placeholder 2
+            // placeholder 1
+            // placeholder 2
             // auto players = ui->setup_players();
             // bgf::GameEngine<char> game(board, players, ui);
             // game.run();
             break;
         }
         case 7 : {
-           // placeholder 1
-           // placeholder 2
-            // auto players = ui->setup_players();
-            // bgf::GameEngine<char> game(board, players, ui);
-            // game.run();
+            auto ui = std::make_shared<XOConsoleUI4x4>();
+            auto board = std::make_shared<XOBoard4x4>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> game(board, players, ui);
+            game.run();
             break;
         }
         case 8 : {
