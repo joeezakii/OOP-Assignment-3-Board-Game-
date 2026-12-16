@@ -7,6 +7,9 @@
 #include "./games/misere_TTT.h"
 #include "./games/5x5_Tic_Tac_Toe.h"
 #include "./games/4x4_Tic_Tac_Toe.h"
+#include "./games/pyramid.h"
+#include "./games/diamondTTT.h"
+#include "./games/word_TTT.h"
 #include <iostream>
 
 
@@ -64,11 +67,11 @@ int main() {
             break;
         }
         case 4 : {
-            // placeholder 1
-            // placeholder 2
-            // auto players = ui->setup_players();
-            // bgf::GameEngine<char> game(board, players, ui);
-            // game.run();
+            auto ui = std::make_shared<WordConsoleUI>();
+            auto board = std::make_shared<WordBoard>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> game(board, players, ui);
+            game.run();
             break;
         }
         case 5 : {
@@ -80,11 +83,11 @@ int main() {
             break;
         }
         case 6 : {
-            // placeholder 1
-            // placeholder 2
-            // auto players = ui->setup_players();
-            // bgf::GameEngine<char> game(board, players, ui);
-            // game.run();
+            auto ui = std::make_shared<DiamondConsoleUI>();
+            auto board = std::make_shared<DiamondBoard>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> game(board, players, ui);
+            game.run();
             break;
         }
         case 7 : {
@@ -96,11 +99,11 @@ int main() {
             break;
         }
         case 8 : {
-           // placeholder 1
-           // placeholder 2
-            // auto players = ui->setup_players();
-            // bgf::GameEngine<char> game(board, players, ui);
-            // game.run();
+            auto ui = std::make_shared<PyramidConsoleUI>();
+            auto board = std::make_shared<PyramidBoard>();
+            auto players = ui->setup_players();
+            bgf::GameEngine<char> game(board, players, ui);
+            game.run();
             break;
         }
         case 9: {
