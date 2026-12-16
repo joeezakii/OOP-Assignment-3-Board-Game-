@@ -2,6 +2,7 @@
 #include "lib/XO_Game.h"
 #include "games/Obstacles_Tic_Tac_Toe.h"
 #include "games/numerical_TTT.h"
+#include "games/sus.h"
 #include "games/Misere_TTT.h"
 
 void play_xo() {
@@ -31,6 +32,15 @@ void play_numerical() {
    game.run();
 }
 
+void play_sus() {
+   auto ui = std::make_shared<SUSConsoleUI>();
+   auto board = std::make_shared<SUSBoard>();
+   auto players = ui->setup_players();
+  
+   bgf::GameEngine<char> game(board, players, ui);
+   game.run();
+}
+
 void play_misere() {
 	auto ui = std::make_shared<MisereConsoleUI>();
 	auto board = std::make_shared<MisereBoard>();
@@ -48,7 +58,8 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical X-O (3x3)\n"
             << "3. Obstacles X-O (6x6)\n"
-            << "4. Misere X-O (6x6)\n"
+            << "4. SUS X-O (6x6)\n"
+            << "5. Misere X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -72,6 +83,9 @@ int main() {
             play_obs();
             break;
         case 4:
+            play_sus();
+            break;
+        case 5:
             play_misere();
             break;
         default:
