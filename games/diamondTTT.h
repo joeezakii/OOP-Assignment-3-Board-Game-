@@ -87,3 +87,15 @@ class DiamondConsoleUI : public bgf::ConsoleUI<char> {
     std::optional<bgf::Move<char>> get_human_move(const bgf::Player<char>& player) override;
 };
 
+// smart ai declaration
+class XOMinimaxPlayerDiamond : public bgf::Player<char> {
+private:
+    char opponent_symbol() const;
+    int minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const;
+    static constexpr int MAX_DEPTH = 2;
+public:
+    XOMinimaxPlayerDiamond(std::string name, char symbol);
+
+    std::optional<bgf::Move<char>> choose_move() override;
+};
+
