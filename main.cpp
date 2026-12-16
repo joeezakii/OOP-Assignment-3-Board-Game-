@@ -2,6 +2,7 @@
 #include "lib/XO_Game.h"
 #include "games/Obstacles_Tic_Tac_Toe.h"
 #include "games/numerical_TTT.h"
+#include "games/diamondTTT.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -21,6 +22,15 @@ void play_obs() {
 	game.run();
 }
 
+void play_diamond() {
+    auto ui = std::make_shared<DiamondConsoleUI>();
+    auto board = std::make_shared<DiamondBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 void play_numerical() {
    auto ui = std::make_shared<XOConsoleUINumerical>();
    auto board = std::make_shared<XONumericalBoard>();
@@ -38,6 +48,7 @@ int main() {
             << "1. Classic X-O (3x3)\n"
             << "2. Numerical X-O (3x3)\n"
             << "3. Obstacles X-O (6x6)\n"
+            << "4. Diamond X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -59,6 +70,9 @@ int main() {
             break;
         case 3:
             play_obs();
+            break;
+        case 4:
+            play_diamond();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
