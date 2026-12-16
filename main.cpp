@@ -3,6 +3,7 @@
 #include "games/Obstacles_Tic_Tac_Toe.h"
 #include "games/numerical_TTT.h"
 #include "games/Four_in_a_row.h"
+#include "games/Misere_TTT.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -35,9 +36,18 @@ void play_four_in_a_row() {
    auto ui = std::make_shared<FourInARowConsoleUI >();
    auto board = std::make_shared<FourInARowBoard>();
    auto players = ui->setup_players();
-  
-bgf::GameEngine<char> game(board, players, ui);
+
+   bgf::GameEngine<char> game(board, players, ui);
    game.run();
+} 
+
+void play_misere() {
+	auto ui = std::make_shared<MisereConsoleUI>();
+	auto board = std::make_shared<MisereBoard>();
+	auto players = ui->setup_players();
+
+	bgf::GameEngine<char> game(board, players, ui);
+	game.run();
 }
 
 int main() {
@@ -49,6 +59,7 @@ int main() {
             << "2. Numerical X-O (3x3)\n"
             << "3. Obstacles X-O (6x6)\n"
             << "4. Four_in_a_Row X-O (6x6)\n"
+            << "5. Misere X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -73,6 +84,9 @@ int main() {
             break;
         case 4:
             play_four_in_a_row();
+            break;
+        case 5:
+            play_misere();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
