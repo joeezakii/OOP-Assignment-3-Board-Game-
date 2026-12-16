@@ -5,7 +5,7 @@
 #include "games/sus.h"
 #include "games/Four_in_a_row.h"
 #include "games/Misere_TTT.h"
-#include "games/Four_in_a_row.h"
+#include "games/pyramidTTT.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -61,6 +61,15 @@ void play_misere() {
 	game.run();
 }
 
+void play_pyramid() {
+	auto ui = std::make_shared<PyramidConsoleUI>();
+	auto board = std::make_shared<PyramidBoard>();
+	auto players = ui->setup_players();
+
+	bgf::GameEngine<char> game(board, players, ui);
+	game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -72,6 +81,7 @@ int main() {
             << "4. SUS X-O (6x6)\n"
             << "5. Misere X-O (6x6)\n"
             << "6. Four_in_a_Row X-O (6x6)\n"
+            << "7. Pyramid X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -89,7 +99,7 @@ int main() {
             play_xo();
             break;
         case 2:
-	          play_numerical();
+	    play_numerical();
             break;
         case 3:
             play_obs();
@@ -102,6 +112,9 @@ int main() {
             break;
         case 6:
             play_four_in_a_row();
+            break;
+        case 7:
+            play_pyramid();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
