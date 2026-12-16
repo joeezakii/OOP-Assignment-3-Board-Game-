@@ -135,7 +135,7 @@ int main() {
             << "9. 4x4 X-O (4x4)\n"
             << "10. 5x5 X-O (5x5)\n"
             << "11. Word X-O (3x3)\n"
-            << "12. infinity X-O (6x6)\n"
+            << "12. infinity X-O (3x3)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
