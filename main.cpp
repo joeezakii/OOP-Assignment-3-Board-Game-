@@ -3,6 +3,7 @@
 #include "games/Obstacles_Tic_Tac_Toe.h"
 #include "games/numerical_TTT.h"
 #include "games/Misere_TTT.h"
+#include "games/pyramidTTT.h"
 
 void play_xo() {
     auto ui = std::make_shared<XOConsoleUI>();
@@ -40,6 +41,15 @@ void play_misere() {
 	game.run();
 }
 
+void play_pyramid() {
+	auto ui = std::make_shared<PyramidConsoleUI>();
+	auto board = std::make_shared<PyramidBoard>();
+	auto players = ui->setup_players();
+
+	bgf::GameEngine<char> game(board, players, ui);
+	game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -49,6 +59,7 @@ int main() {
             << "2. Numerical X-O (3x3)\n"
             << "3. Obstacles X-O (6x6)\n"
             << "4. Misere X-O (6x6)\n"
+            << "5. Pyramid X-O (6x6)\n"
             << "0. Exit\n"
             << "Choose a game: ";
 
@@ -73,6 +84,9 @@ int main() {
             break;
         case 4:
             play_misere();
+            break;
+        case 5:
+            play_pyramid();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
