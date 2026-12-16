@@ -1,4 +1,5 @@
 #include "sus.h"
+#include <algorithm>
 #include <iostream>
 #include <limits>
 
@@ -88,6 +89,73 @@ std::vector<bgf::Move<char>> SUSBoard::get_valid_moves(char symbol) const {
     return moves;
 }
 
+// implementation of smart ai on sus
+XOMinimaxPlayerSUS::XOMinimaxPlayerSUS(std::string name, char symbol)
+    : bgf::Player<char>(std::move(name), symbol, bgf::PlayerType::AI) {
+}
+
+char XOMinimaxPlayerSUS::opponent_symbol() const {
+    return (this->symbol == 'S') ? 'U' : 'S';
+}
+
+int XOMinimaxPlayerSUS::minimax(bgf::Board<char>& sim_board, int depth, bool is_maximizing) const {
+    bgf::Player<char> self_probe(this->name, this->symbol, bgf::PlayerType::AI);
+    bgf::Player<char> opp_probe("Opponent", opponent_symbol(), bgf::PlayerType::HUMAN);
+
+    if (sim_board.is_win(self_probe)) return 10 - depth;
+    if (sim_board.is_win(opp_probe)) return depth - 10;
+    if (sim_board.is_draw(self_probe)) return 0;
+    if (depth >= MAX_DEPTH) return 0;
+
+    if (is_maximizing) {
+        auto moves = sim_board.get_valid_moves(this->symbol);
+        if (moves.empty()) return 0;
+        int best_score = std::numeric_limits<int>::min();
+        for (const auto& move : moves) {
+            std::unique_ptr<bgf::Board<char>> next_board = sim_board.clone();
+            next_board->update_board(move);
+            best_score = std::max(best_score, minimax(*next_board, depth + 1, false));
+        }
+        return best_score;
+    }
+    else {
+        auto moves = sim_board.get_valid_moves(opponent_symbol());
+        if (moves.empty()) return 0;
+        int best_score = std::numeric_limits<int>::max();
+        for (const auto& move : moves) {
+            std::unique_ptr<bgf::Board<char>> next_board = sim_board.clone();
+            next_board->update_board(move);
+            best_score = std::min(best_score, minimax(*next_board, depth + 1, true));
+        }
+        return best_score;
+    }
+}
+
+std::optional<bgf::Move<char>> XOMinimaxPlayerSUS::choose_move() {
+    const bgf::Board<char>* board = this->get_board_ptr();
+    if (!board) return std::nullopt;
+
+    std::vector<bgf::Move<char>> candidates = board->get_valid_moves(this->symbol);
+    if (candidates.empty()) return std::nullopt;
+
+    int best_score = std::numeric_limits<int>::min();
+    std::optional<bgf::Move<char>> best_move = std::nullopt;
+
+    for (const auto& move : candidates) {
+        std::unique_ptr<bgf::Board<char>> sim_board = board->clone();
+        if (!sim_board) return std::nullopt;
+        sim_board->update_board(move);
+        int score = minimax(*sim_board, 0, false);
+
+        if (score > best_score) {
+            best_score = score;
+            best_move = move;
+        }
+    }
+
+    return best_move;
+}
+
 // ==================== XOConsoleUI ====================
 
 SUSConsoleUI::SUSConsoleUI()
@@ -103,6 +171,8 @@ std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSConsoleUI::setup_players() 
         case bgf::PlayerType::RANDOM:
             return std::make_shared<bgf::RandomPlayer<char>>(name, symbol);
         case bgf::PlayerType::AI:
+            // implementation of smart ai on sus
+            return std::make_shared<XOMinimaxPlayerSUS>(name, symbol);
         case bgf::PlayerType::HUMAN:
         default:
             return std::make_shared<bgf::Player<char>>(name, symbol, bgf::PlayerType::HUMAN);
