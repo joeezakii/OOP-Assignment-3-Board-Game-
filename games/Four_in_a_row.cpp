@@ -4,6 +4,8 @@
 
 // ==================== FourInARowBoard ====================
 
+// Bottoms keep track of the position of the top-most element
+// in a column
 FourInARowBoard::FourInARowBoard()
     : bgf::Board<char>(6, 7, BLANK), bottoms(7, 5) {
 }
