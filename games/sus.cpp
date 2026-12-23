@@ -17,9 +17,17 @@ bool SUSBoard::update_board(const bgf::Move<char>& move) {
         return false;
     }
 
+    int before = count_sus(); // count sus before the move
     board[x][y] = sym;
     ++n_moves;
-    add_point(sym);
+    int gained = count_sus() - before; // count sus afetr
+				       // the difference is the gained points
+
+    if (sym == 'S') {
+	points_S += gained;
+    } else {
+	points_U += gained;
+    }
     return true;
 }
 
@@ -36,38 +44,36 @@ bool SUSBoard::undo_move(const bgf::Move<char>& move) {
     return true;
 }
 
+
+// player S makes the last move, so you have to check
+// whether S wins
+
 bool SUSBoard::is_win(const bgf::Player<char>& player) const {
-    return n_moves == 9 && points_S != points_U;
+    return n_moves == 9 && points_S > points_U;
 }
 
-void SUSBoard::add_point(char player_symb) {
-    for (int i = 0; i < 3; ++i) {
-        if ((board[i][0] == 'S' && board[i][1] == 'U' && board[i][2] == 'S') ||
-            (board[0][i] == 'S' && board[1][i] == 'U' && board[2][i] == 'S')) {
-		if (player_symb == 'S') {
-			SUSBoard::points_S++;
-		} else {
-			SUSBoard::points_U++;
-		}
-        }
-    }
+// or whether S loses
 
-    if (
-	(board[0][0] == 'S' && board[1][1] == 'U' && board[2][2] == 'S')
-	||
-	(board[0][2] == 'S' && board[1][1] == 'U' && board[2][0] == 'S')
-	) {
-		if (player_symb == 'S') {
-			SUSBoard::points_S++;
-		} else {
-			SUSBoard::points_U++;
-		}
-    }
-
+bool SUSBoard::is_lose(const bgf::Player<char>& player) const {
+    return n_moves == 9 && points_S < points_U;
 }
 
 bool SUSBoard::is_draw(const bgf::Player<char>& player) const {
-    return n_moves == 9 && !is_win(player);
+    return n_moves == 9 && points_S == points_U;
+}
+
+int SUSBoard::count_sus() const {
+    auto sus = [](char a, char b, char c) {
+        return a == 'S' && b == 'U' && c == 'S';
+    };
+    int count = 0;
+    for (int i = 0; i < 3; ++i) {
+        count += sus(board[i][0], board[i][1], board[i][2]);  // row
+        count += sus(board[0][i], board[1][i], board[2][i]);  // column
+    }
+    count += sus(board[0][0], board[1][1], board[2][2]);      // diagonals
+    count += sus(board[0][2], board[1][1], board[2][0]);
+    return count;
 }
 
 std::unique_ptr<bgf::Board<char>> SUSBoard::clone() const {
@@ -76,11 +82,14 @@ std::unique_ptr<bgf::Board<char>> SUSBoard::clone() const {
 
 std::vector<bgf::Move<char>> SUSBoard::get_valid_moves(char symbol) const {
     std::vector<bgf::Move<char>> moves;
+    // Pre allocating memory for remaining moves
     moves.reserve(9 - n_moves);
 
     for (int i = 0; i < rows; ++i) {
         for (int j = 0; j < columns; ++j) {
             if (board[i][j] == BLANK) {
+		    // Better version of push_back
+		    // Takes the raw constructor arguments (i, j, symbol) and forwards them directly to bgf::Move<char>'s constructor inside the vector's pre-allocated memory slot.
                 moves.emplace_back(i, j, symbol);
             }
         }
@@ -95,6 +104,7 @@ SUSConsoleUI::SUSConsoleUI()
 }
 
 std::array<std::shared_ptr<bgf::Player<char>>, 2> SUSConsoleUI::setup_players() {
+	// [this] lets it call the UI's member functions.
     auto create_player = [this](const std::string& label, char symbol) -> std::shared_ptr<bgf::Player<char>> {
         std::string name = prompt_player_name(label);
         bgf::PlayerType type = prompt_player_type(label);

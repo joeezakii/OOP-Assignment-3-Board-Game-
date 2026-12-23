@@ -43,7 +43,7 @@ bool PyramidBoard::is_win(const bgf::Player<char>& player) const {
     // Check Horizontal
     for (int i=1; i<3; i++) {
 	    for (int j=1-(i-1); j<3+(2*(i-1)); j++) {
-		    if (j+3 <= 4) {
+		    if (j+2 <= 4) {
 			    if (board[i][j] == s &&
 				board[i][j+1] == s &&
 				board[i][j+2] == s) {
@@ -56,7 +56,7 @@ bool PyramidBoard::is_win(const bgf::Player<char>& player) const {
     if (board[0][2] == s) {
 	    if  (board[1][2] == s && board[2][2] == s ||
 	        (board[1][1]== s && board[2][0] == s) ||
-		(board[1][3] == s && board[2][4])) {
+		(board[1][3] == s && board[2][4] == s)) {
 			return true;
 	    }
 	}

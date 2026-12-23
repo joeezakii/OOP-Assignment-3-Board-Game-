@@ -184,6 +184,7 @@ int main() {
             break;
 	case 12:
 	    play_infinity();
+	    break;
         default:
             std::cout << "Invalid choice. Try again.\n";
             break;
